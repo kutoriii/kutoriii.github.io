@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>周嘉浩(Jiahao Zhou) · 个人主页</title>
+<meta name="description" content="周嘉浩，已推免至江南大学人工智能与计算机学院，专业为计算机科学与技术，研究方向为多模态信息处理与情感计算，导师是陆恒杨副教授。Jiahao Zhou, incoming master's student at Jiangnan University, working on Multimodal Information Processing and Affective Computing.">
+<style>
+/* ============================================================
+   设计系统：GitHub 风格学术主页
+   改配色只需改下面 :root 里的变量
+   ============================================================ */
+:root{
+  --bg:#ffffff; --ink:#24292f; --muted:#57606a; --faint:#8b949e;
+  --line:#d8dee4; --link:#0969da; --accent:#1f3a5f;
+  --cA:#C2185B; --cB:#0086c9; --cG:#00994d; --cN:#6e7781;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  background:var(--bg); color:var(--ink); font-size:16px; line-height:1.8;
+}
+body.en{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.wrap{max-width:880px;margin:0 auto;padding:0 24px}
+section{margin:0 0 8px;scroll-margin-top:16px}
+hr{border:none;border-top:1px solid var(--line);margin:28px 0}
+h2{font-size:22px;font-weight:700;margin:0 0 14px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h3{font-size:16.5px;font-weight:700;margin:18px 0 8px}
+p{margin:0 0 12px}
+
+/* ---- 语言切换按钮 ---- */
+.lang-bar{display:flex;justify-content:flex-end;padding-top:18px}
+.lang-btn{
+  font:600 13px/1 -apple-system,"Segoe UI","Noto Sans SC",sans-serif;
+  color:var(--muted); background:#f6f8fa; border:1px solid var(--line);
+  border-radius:999px; padding:6px 14px; cursor:pointer; transition:color .15s,border-color .15s;
+}
+.lang-btn:hover{color:var(--link);border-color:var(--link)}
+
+/* ---- 中英双语显隐 ---- */
+body.en .zh{display:none}
+body:not(.en) .en{display:none}
+
+/* ---- 头部信息 ---- */
+header{padding:0 0 4px}
+.head-grid{display:grid;grid-template-columns:1fr 218px;gap:28px;align-items:start}
+h1.name{font-size:30px;font-weight:800;line-height:1.3;margin-bottom:2px}
+.name small{font-size:18px;font-weight:600;color:var(--muted);margin-left:8px}
+.info{list-style:none;margin-top:14px}
+.info li{margin:5px 0;font-size:15px;padding-left:2px}
+.info .ic{display:inline-block;width:24px}
+.info b{font-weight:600}
+.photo{width:218px;position:relative;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#fff}
+.photo img{position:absolute;top:0;left:0;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top center}
+/* 照片不存在时的优雅占位块（放上 assets/photo.jpg 后自动被覆盖） */
+.ph-holder{aspect-ratio:4/5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  background:linear-gradient(150deg,#eef4fb 0%,#dce9f7 55%,#cfe0f2 100%);color:#7b93ae;text-align:center}
+.ph-holder .mono{font-size:52px;font-weight:800;line-height:1;letter-spacing:-2px;color:#a9c2dd}
+.ph-holder small{font-size:11px;letter-spacing:.02em}
+.photo .cap{font-size:12px;color:var(--faint);text-align:center;padding:6px 4px;border-top:1px solid var(--line);background:#fff}
+.bio{margin-top:16px}
+.links-line{margin-top:10px;font-size:14.5px}
+
+/* ---- 研究兴趣 ---- */
+.dir{margin:0 0 14px}
+.dir b{color:var(--accent)}
+.dir p{margin:2px 0 0;font-size:15px;color:var(--muted)}
+
+/* ---- 经历 ---- */
+.exp{list-style:none}
+.exp li{margin:12px 0;padding-left:2px;font-size:15.5px}
+.exp .ic{display:inline-block;width:26px}
+.exp .date{color:var(--faint);font-size:14px;margin-left:6px}
+.exp .org{color:var(--muted);font-size:14.5px;display:block;margin:2px 0 0 28px}
+.exp .note{color:var(--faint);font-size:13.5px;display:block;margin:1px 0 0 28px}
+
+/* ---- 项目 ---- */
+.pj{list-style:none}
+.pj li{margin:10px 0;font-size:15px;padding-left:2px}
+.pj .date{color:var(--faint);font-size:14px;margin-left:6px}
+.pj .org{color:var(--muted);font-size:14px;display:block;margin-left:28px}
+
+/* ---- 论文 / 软著 ---- */
+.pub{list-style:none;margin:6px 0 4px}
+.pub li{margin:10px 0;padding-left:26px;text-indent:-24px;font-size:15px;line-height:1.75}
+.pub .idx{display:inline-block;width:22px;text-indent:0;color:var(--faint);font-size:13.5px}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:3px;padding:1px 7px;margin-right:6px;color:#fff;text-indent:0}
+.tag.a{background:var(--cA)}   /* 顶会 / 代表作 */
+.tag.b{background:var(--cB)}   /* CCF-C 会议 */
+.tag.g{background:var(--cG)}   /* 期刊 / 其他 */
+.tag.n{background:var(--cN);font-weight:500}
+.pub .me{font-weight:700}
+.pub .venue{font-style:italic;color:var(--muted)}
+.pub .topic{color:var(--faint);font-size:13px}
+.legend{font-size:13.5px;color:var(--muted);margin:2px 0 14px}
+.pat{list-style:none}
+.pat li{margin:7px 0;font-size:14.5px;padding-left:24px;text-indent:-24px}
+.pat .no{display:inline-block;width:24px;text-indent:0;color:var(--faint);font-size:13px}
+.pat .me{font-weight:600}
+
+/* ---- 荣誉 ---- */
+.aw{list-style:none}
+.aw li{margin:8px 0;font-size:15px;padding-left:26px;text-indent:-26px}
+.aw .yr{display:inline-block;width:44px;text-indent:0;color:var(--faint);font-size:13.5px}
+.aw .lv{font-weight:600}
+
+/* ---- 联系 / 页脚 ---- */
+.contact p{margin:6px 0;font-size:15px}
+.ph{color:var(--faint)}
+footer{margin:36px 0 44px;color:var(--faint);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+
+/* ---- 增强：深色模式（自动跟随系统） ---- */
+@media (prefers-color-scheme: dark){
+  :root{--bg:#0d1117;--ink:#e6edf3;--muted:#a9b6c3;--faint:#7d8590;--line:#30363d;--link:#58a6ff;--accent:#79c0ff}
+  .lang-btn{background:#161b22}
+  .photo,.photo .cap{background:#0d1117}
+  .ph-holder{background:linear-gradient(150deg,#16202e,#1d3048);color:#6d86a3}
+  .ph-holder .mono{color:#476888}
+}
+/* ---- 增强：打印 / 导出 PDF ---- */
+@media print{
+  .lang-bar{display:none}
+  body{font-size:12px;line-height:1.55}
+  .wrap{max-width:none;padding:0}
+  hr{margin:14px 0}
+  a{color:inherit}
+}
+@media (max-width:680px){
+  .head-grid{grid-template-columns:1fr}
+  .photo{width:200px}
+  h1.name{font-size:26px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="lang-bar">
+  <button class="lang-btn" id="langBtn" type="button" aria-label="Switch language">EN</button>
+</div>
+
+<!-- 头部：姓名、基本信息、个人简介 -->
+<header id="top">
+  <div class="head-grid">
+    <div>
+      <h1 class="name">周嘉浩<small>Jiahao Zhou</small></h1>
+      <ul class="info">
+        <li><span class="ic">🎓</span><b><span class="zh">身份: </span><span class="en">Status: </span></b><span class="zh">推免硕士生(拟入学) · 本科在读</span><span class="en">Incoming Master's Student (recommended) · Undergraduate</span></li>
+        <li><span class="ic">🏛️</span><b><span class="zh">单位: </span><span class="en">Affiliation: </span></b><span class="zh">江南大学 · 人工智能与计算机学院(推免)</span><span class="en">School of Artificial Intelligence and Computer Science, Jiangnan University (incoming)</span></li>
+        <li><span class="ic">🧑‍🏫</span><b><span class="zh">导师: </span><span class="en">Supervisor: </span></b><span class="zh">陆恒杨 副教授</span><span class="en">Associate Prof. Hengyang Lu</span></li>
+        <li><span class="ic">✉️</span><b><span class="zh">邮箱: </span><span class="en">Email: </span></b><a href="mailto:jhzhou2@163.com">jhzhou2@163.com</a></li>
+        <li><span class="ic">📍</span><b><span class="zh">地址: </span><span class="en">Address: </span></b><span class="zh">江苏 · 无锡</span><span class="en">Wuxi, Jiangsu, China</span></li>
+      </ul>
+      <div class="bio">
+        <p class="zh">我是周嘉浩，本科就读于<b>西安工程大学</b>数据科学与大数据技术专业，现已<b>推免至江南大学人工智能与计算机学院</b>，专业为<b>计算机科学与技术</b>，研究方向为<b>多模态信息处理、情感计算</b>，导师是<b>陆恒杨副教授</b>。</p>
+        <p class="en">I am Jiahao Zhou, an undergraduate majoring in Data Science and Big Data Technology at <b>Xi'an Polytechnic University</b>. I have been <b>recommended for admission to the School of Artificial Intelligence and Computer Science at Jiangnan University</b>, majoring in <b>Computer Science and Technology</b>, with a research focus on <b>Multimodal Information Processing</b> and <b>Affective Computing</b>, under the supervision of <b>Associate Professor Hengyang Lu</b>.</p>
+      </div>
+    </div>
+    <div class="photo">
+      <div class="ph-holder"><span class="mono">DZ</span><small><span class="zh">放入 assets/photo.jpg</span><span class="en">Add assets/photo.jpg</span></small></div>
+      <img alt="周嘉浩 Jiahao Zhou" src="assets/photo.jpg" onerror="this.style.display='none'">
+      <div class="cap"><span class="zh">周嘉浩 · 2026</span><span class="en">Jiahao Zhou · 2026</span></div>
+    </div>
+  </div>
+</header>
+
+
+<hr>
+
+<!-- 教育经历：按时间倒序，可增删 <li> -->
+<section id="experience">
+  <h2><span class="zh">教育经历 Education Experience</span><span class="en"> Education Experience</span></h2>
+  <ul class="exp">
+    <li>
+      <span class="ic">🎓</span><b><span class="zh">推免硕士生 · 计算机科学与技术</span><span class="en">Recommended Master's Student · Computer Science and Technology</span></b><span class="date">📅 <span class="zh">2026-09 推免录取 / 2027-09 入学</span><span class="en">Admitted 2026-09 / Enrolling 2027-09</span></span>
+      <span class="org">🏛️ <span class="zh">江南大学 · 人工智能与计算机学院</span><span class="en">School of Artificial Intelligence and Computer Science, Jiangnan University</span></span>
+    </li>
+    <li>
+      <span class="ic">🎓</span><b><span class="zh">工学学士(在读) · 数据科学与大数据技术</span><span class="en">B.Eng. (in progress) · Data Science and Big Data Technology</span></b><span class="date">📅 2023-09 ~ 2027-06</span>
+      <span class="org">🏛️ <span class="zh">西安工程大学 · 计算机科学学院</span><span class="en">School of Computer Science, Xi'an Polytechnic University</span></span>
+    </li>
+  </ul>
+</section>
+
+<hr>
+
+<!-- 学术成果：论文、软件著作与开源代码 -->
+<section id="publications">
+  <h2><span class="zh">学术成果 Publications</span><span class="en">Publications</span></h2>
+  <h3>📚 <span class="zh">论文</span><span class="en">Papers</span></h3>
+  <ul class="pub">
+    <li><span class="idx">[1]</span><span class="tag g">📗<span class="zh">期刊</span><span class="en">Journal</span></span><span class="zh">刘宇强, <span class="me">周嘉浩</span>, 黄珺瑞. <b>情感计算与动态策略协同的心理疏导对话系统</b>[J]. <span class="venue">计算机与自主智能研究进展</span>, 2025, 3(2): 227-230.</span><span class="en">Liu Y, <span class="me">Zhou J</span>, Huang J. <b>Psychological Counseling Dialogue System Synergizing Affective Computing and Dynamic Strategies</b>[J]. <span class="venue">Advances in Computer and Autonomous Intelligence Research</span>, 2025, 3(2): 227-230.</span></li>
+  </ul>
+
+  <h3>💾 <span class="zh">软件著作</span><span class="en">Software Copyright &amp; Open Source</span></h3>
+  <ul class="pat">
+    <li><span class="no">[1]</span><span class="zh">软件著作: 基于RF-DETR的焊缝缺陷智能评片系统(第一作者)</span><span class="en">Software copyright: Intelligent Weld Defect Evaluation System Based on RF-DETR (1st author)</span></li>
+    <li><span class="no">[2]</span><span class="zh">软件著作: 智能心理疏导对话系统(第二作者)</span><span class="en">Software copyright: Intelligent Psychological Counseling Dialogue System (2nd author)</span></li>
+  </ul>
+</section>
+
+<hr>
+
+<!-- 荣誉奖项：按年份倒序，可增删 <li> -->
+<section id="awards">
+  <h2><span class="zh">荣誉奖项 Honors</span><span class="en">Honors &amp; Awards</span></h2>
+  <ul class="aw">
+    <li><span class="yr">2025</span><span class="lv"><span class="zh">国家级一等奖</span><span class="en">National 1st</span></span> · <span class="zh">中国大学生机械工程创新创意大赛</span><span class="en">China University Student Mechanical Engineering Innovation &amp; Creativity Competition</span></li>
+    <li><span class="yr">2025</span><span class="lv"><span class="zh">国家级一等奖</span><span class="en">National 1st</span></span> · <span class="zh">第十一届全国大学生物理实验竞赛</span><span class="en">National College Student Physics Experiment Competition</span></li>
+    <li><span class="yr">2026</span><span class="lv"><span class="zh">国家级二等奖</span><span class="en">National 2nd</span></span> · <span class="zh">第十七届蓝桥杯全国软件和信息技术专业人才大赛(算法)</span><span class="en">Lanqiao Cup National Software and Information Technology Professionals Competition (Algorithms)</span></li>
+    <li><span class="yr">2025</span><span class="lv"><span class="zh">国家级三等奖</span><span class="en">National 3rd</span></span> · <span class="zh">第十六届蓝桥杯全国软件和信息技术专业人才大赛(算法)</span><span class="en">Lanqiao Cup National Software and Information Technology Professionals Competition (Algorithms)</span></li>
+    <li><span class="yr">2025</span><span class="lv"><span class="zh">省级铜奖</span><span class="en">Provincial Bronze</span></span> · <span class="zh">中国国际大学生创新大赛</span><span class="en">China International College Students' Innovation Competition</span></li>
+    <li><span class="yr">2026</span><span class="lv"><span class="zh">西部赛区三等奖</span><span class="en">Western Division 3rd</span></span> · <span class="zh">中国大学生服务外包创新创业大赛</span><span class="en">China University Student Service Outsourcing Innovation &amp; Entrepreneurship Competition</span></li>
+    <li><span class="yr">2026</span><span class="lv"><span class="zh">西北赛区三等奖</span><span class="en">Northwest Division 3rd</span></span> · <span class="zh">中国大学生计算机设计大赛</span><span class="en">China University Student Computer Design Competition</span></li>
+    <li><span class="yr"><span class="zh">本科</span><span class="en">UG</span></span><span class="lv"><span class="zh">校级荣誉</span><span class="en">University Honors</span></span> · <span class="zh">一等奖学金、优秀学生、优秀团员</span><span class="en">First-class Scholarship, Outstanding Student, Outstanding League Member</span></li>
+  </ul>
+</section>
+
+
+<footer>
+  © 2026 <span class="zh">周嘉浩 · 最后更新:2026-12-19</span><span class="en">Jiahao Zhou · Last updated: 2026-12-19</span> · <a href="#top"><span class="zh">返回顶部</span><span class="en">Back to top</span></a>
+</footer>
+
+</div>
+<script>
+/* 中英双语切换：点击按钮切换，选择记入 localStorage，默认中文 */
+(function(){
+  var btn = document.getElementById('langBtn');
+  function setLang(en){
+    document.body.classList.toggle('en', en);
+    document.documentElement.lang = en ? 'en' : 'zh-CN';
+    btn.textContent = en ? '中文' : 'EN';
+    btn.setAttribute('aria-label', en ? '切换到中文' : 'Switch to English');
+    document.title = en ? 'Jiahao Zhou · Homepage' : '周嘉浩(Jiahao Zhou) · 个人主页';
+    try { localStorage.setItem('homepage-lang', en ? 'en' : 'zh'); } catch(e){}
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('homepage-lang'); } catch(e){}
+  setLang(saved ? saved === 'en' : true);
+  btn.addEventListener('click', function(){
+    setLang(!document.body.classList.contains('en'));
+  });
+})();
+</script>
+</body>
+</html>
